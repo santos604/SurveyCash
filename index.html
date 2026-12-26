@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087b52">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>SurveyCash | Earn rewards for your opinions</title>
+<style>
+:root{--green:#087b52;--deep:#075b40;--mint:#e9f7f0;--ink:#17231e;--muted:#68766f;--line:#e4ebe7;--bg:#f6f9f7;--white:#fff;--gold:#f5b942}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:12px 17px;font-weight:700}
+.topnotice{background:#fff7df;color:#73520c;border-bottom:1px solid #f1dfaa;text-align:center;padding:9px 14px;font-size:12px;font-weight:700}
+header{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1120px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:850;letter-spacing:-.7px;color:var(--deep)}
+.logo{width:36px;height:36px;border-radius:11px;background:var(--green);color:white;display:grid;place-items:center;font-weight:900}
+.navlinks{display:flex;align-items:center;gap:8px}.navlinks button{background:transparent;color:#526159;padding:9px 12px}.navlinks button.active{background:var(--mint);color:var(--deep)}
+.navlinks #installBtn{padding:9px 12px;background:var(--green);color:white;font-size:12px}
+.container{max-width:1120px;margin:28px auto;padding:0 22px}
+.hero{background:linear-gradient(120deg,#075b40,#0b9464);color:white;border-radius:22px;padding:34px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center;overflow:hidden}
+.eyebrow{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;font-weight:800;opacity:.8}
+h1{font-size:clamp(30px,5vw,47px);line-height:1.08;letter-spacing:-1.6px;margin:12px 0}
+.hero p{color:#e2f4eb;max-width:560px}.hero-stat{background:#ffffff18;border:1px solid #ffffff30;border-radius:18px;padding:20px}
+.hero-stat strong{display:block;font-size:34px}.hero-stat span{color:#d7f0e4;font-size:13px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.primary{background:var(--gold);color:#352707}.secondary{background:white;color:var(--deep)}.outline{background:transparent;border:1px solid #b8d8c8;color:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 5px 20px #102d1b06}
+.card h3{margin:7px 0 5px;font-size:17px}.muted{color:var(--muted)}.small{font-size:12px}.reward{font-size:22px;font-weight:850;color:var(--green)}
+.tag{display:inline-block;background:var(--mint);color:var(--deep);font-size:11px;font-weight:800;padding:5px 9px;border-radius:20px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 14px}.sectionhead h2{margin:0;font-size:23px;letter-spacing:-.5px}
+.surveycard{display:flex;flex-direction:column;gap:12px}.surveycard button{background:var(--green);color:white;margin-top:auto}.surveycard button:disabled{background:#a8b8af}
+.page{display:none}.page.active{display:block}
+.balance{background:linear-gradient(120deg,#075b40,#0b9464);color:white;border-radius:18px;padding:24px}.balance .amount{font-size:38px;font-weight:850;letter-spacing:-1px}.balance p{margin:0;color:#d7f0e4}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.walletgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+input{width:100%;padding:13px 14px;border:1px solid #d9e3dd;border-radius:11px;background:white;outline:none}input:focus{border-color:var(--green);box-shadow:0 0 0 3px #087b5217}
+.field{margin:13px 0}.field label{display:block;font-size:13px;font-weight:750;margin-bottom:6px}
+.question{padding:16px 0;border-bottom:1px solid var(--line)}.question:last-child{border:0}.question p{font-weight:750;margin:0 0 9px}
+.option{display:block;padding:8px 0;color:#46544c}.option input{width:auto;margin-right:8px}
+.notice{padding:13px 15px;border-radius:12px;background:#fff7df;color:#74550e;border:1px solid #f1dfaa;font-size:13px}
+.success{background:var(--mint);border:1px solid #cce9d9;color:var(--deep);padding:13px;border-radius:12px}
+.danger{background:#fff0ee;border:1px solid #f4c9c3;color:#923c31;padding:13px;border-radius:12px}
+.paymentbox{max-width:480px;margin:20px auto;border:1px solid var(--line);border-radius:20px;background:white;overflow:hidden}
+.mphead{background:#087b52;color:white;padding:20px;text-align:center}.mphead b{font-size:23px;letter-spacing:.5px}.mpbody{padding:22px}
+.bigfee{font-size:30px;font-weight:850;color:var(--green);text-align:center;margin:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:32px 15px}
+.hidden{display:none!important}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:25px}.grid{grid-template-columns:1fr}.walletgrid{grid-template-columns:1fr}.nav{padding:12px 15px}.navlinks{gap:0}.navlinks button{font-size:12px;padding:8px}.container{padding:0 15px}.hero-stat{max-width:280px}}
+</style>
+</head>
+<body>
+<div class="topnotice">CLASSROOM CYBER-SAFETY EXERCISE · FICTIONAL PLATFORM · NO REAL EARNINGS OR PAYMENTS</div>
+<header><div class="nav">
+  <div class="brand"><span class="logo">S</span> SurveyCash</div>
+  <div class="navlinks">
+    <button id="installBtn" class="primary hidden" type="button">Install app</button>
+    <button class="active" data-page="home">Home</button>
+    <button data-page="surveys">Surveys</button>
+    <button data-page="wallet">Wallet</button>
+  </div>
+</div></header>
+
+<main class="container">
+<section id="home" class="page active">
+  <div class="hero">
+    <div><div class="eyebrow">Your opinion has value</div><h1>Share your views.<br>Explore rewards.</h1>
+      <p>Answer research-style questions and see how a survey-rewards platform might present points and balances.</p>
+      <div class="actions"><button class="primary" onclick="go('surveys')">Explore surveys</button><button class="secondary" onclick="go('wallet')">View wallet</button></div>
+    </div>
+    <div class="hero-stat"><span>Illustrative rewards available</span><strong>$5–$35</strong><span>Example values for this classroom exercise</span></div>
+  </div>
+  <div class="sectionhead"><div><h2>How it works</h2><div class="muted small">A guided look at survey-reward websites</div></div></div>
+  <div class="grid">
+    <div class="card"><span class="tag">01 · ANSWER</span><h3>Choose a survey</h3><p class="muted">Explore sample questionnaires about everyday topics.</p></div>
+    <div class="card"><span class="tag">02 · SEE A BALANCE</span><h3>Complete questions</h3><p class="muted">Watch an illustrative wallet balance update.</p></div>
+    <div class="card"><span class="tag">03 · LEARN</span><h3>Inspect a withdrawal</h3><p class="muted">Identify warning signs in a fictional advance-fee scenario.</p></div>
+  </div>
+  <div class="notice"><b>For instructors:</b> This website is a fictional teaching aid. Use invented names and sample data only. It does not verify survey responses, hold funds, or connect to M-Pesa.</div>
+</section>
+
+<section id="surveys" class="page">
+  <div class="sectionhead"><div><h2>Available surveys</h2><div class="muted">Choose a questionnaire to begin.</div></div><span class="tag">Sample tasks</span></div>
+  <div class="grid" id="surveyList"></div>
+</section>
+
+<section id="questionnaire" class="page">
+  <div class="row"><button class="outline" onclick="go('surveys')">← Back to surveys</button><span class="tag">Questionnaire</span></div>
+  <div class="card" style="margin-top:16px"><div class="muted small" id="qMeta"></div><h2 id="qTitle"></h2><div id="questions"></div>
+  <div class="actions"><button class="primary" onclick="submitSurvey()">Submit answers</button></div><div id="qFeedback" class="success hidden" style="margin-top:14px"></div></div>
+</section>
+
+<section id="wallet" class="page">
+  <div class="sectionhead"><div><h2>Your wallet</h2><div class="muted">Illustrative balance for this exercise.</div></div><span class="tag">Simulated</span></div>
+  <div class="walletgrid">
+    <div class="balance"><p>Available example balance</p><div class="amount" id="balance">$0.00</div><p>Not real money · no cash value</p></div>
+    <div class="card"><div class="muted small">COMPLETED SAMPLE SURVEYS</div><div class="amount" style="font-size:32px;font-weight:850" id="count">0</div><p class="muted small">Complete questionnaires to update this example balance.</p></div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="row"><h3>Withdrawal exercise</h3><span class="tag">Learning activity</span></div><p class="muted">Explore a fictional withdrawal screen and identify the red flags. No payment will be requested or processed.</p><button class="primary" onclick="go('withdraw')">Open withdrawal exercise</button></div>
+  <div class="card" style="margin-top:16px"><h3>Activity</h3><div id="activity" class="muted">No sample surveys completed yet.</div></div>
+</section>
+
+<section id="withdraw" class="page">
+  <button class="outline" onclick="go('wallet')">← Back to wallet</button>
+  <div class="paymentbox">
+    <div class="mphead"><b>Mobile Money</b><div class="small">Fictional payment-flow illustration</div></div>
+    <div class="mpbody">
+      <div class="tag">WITHDRAWAL EXERCISE</div><h2 style="text-align:center">Review your withdrawal</h2>
+      <div class="muted small" style="text-align:center">Example wallet balance</div><div class="bigfee" id="withdrawBalance">$0.00</div>
+      <div class="field"><label>Example mobile number</label><input id="phone" placeholder="07XX XXX XXX" inputmode="tel"></div>
+      <div class="notice">A fraudulent site may claim that a tax or “excise duty” must be paid before earnings can be released. This is a common advance-fee warning sign.</div>
+      <div style="margin-top:16px"><button class="primary" style="width:100%" onclick="showFee()">Continue to example fee screen</button></div>
+      <div id="feePanel" class="hidden" style="margin-top:18px">
+        <div class="danger"><b>SCAM WARNING — FICTIONAL EXAMPLE</b><br>A demand to pay an upfront “excise duty” to unlock a supposed survey balance is a major red flag. Do not send money to receive promised earnings.</div>
+        <div class="bigfee">Example fee: KSh 350</div>
+        <button class="outline" style="width:100%" onclick="reveal()">Reveal the teaching explanation</button>
+      </div>
+      <div id="revealPanel" class="hidden success" style="margin-top:15px">
+        <b>What students should notice</b>
+        <ul><li>The displayed balance is not proof that funds exist.</li><li>Upfront “release fees” can be used to extract money.</li><li>Legitimate tax obligations should be transparent and handled through lawful channels.</li><li>Never pay a stranger to unlock promised earnings.</li></ul>
+        <b>Teaching prompt:</b> What independent evidence would you seek before trusting a survey-rewards company?
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>SurveyCash classroom exercise · Fictional balances and payment screens · No real payment connection</footer>
+
+<script>
+const surveys=[
+ {id:1,title:"Everyday lifestyle",topic:"Lifestyle research",reward:5,time:"3–5 min",qs:[
+  ["How often do you shop online?",["Weekly","Monthly","Rarely","Never"]],
+  ["Which factor matters most when choosing a product?",["Price","Quality","Brand","Reviews"]],
+  ["How do you usually discover new products?",["Social media","Friends and family","Online search","Advertising"]]]},
+ {id:2,title:"Shopping habits",topic:"Consumer research",reward:8,time:"5–7 min",qs:[
+  ["Where do you most often shop?",["Local shops","Supermarkets","Online stores","Markets"]],
+  ["Do discounts influence your purchases?",["Often","Sometimes","Rarely","Never"]],
+  ["What payment method do you usually prefer?",["Cash","Mobile money","Card","Bank transfer"]]]},
+ {id:3,title:"Technology preferences",topic:"Technology research",reward:12,time:"6–8 min",qs:[
+  ["Which device do you use most?",["Smartphone","Laptop","Tablet","Desktop computer"]],
+  ["What matters most when buying a phone?",["Battery","Camera","Price","Performance"]],
+  ["How often do you update your apps?",["Automatically","Weekly","Monthly","Only when needed"]]]},
+ {id:4,title:"Personal finance habits",topic:"Financial literacy research",reward:20,time:"8–10 min",qs:[
+  ["Do you plan a monthly budget?",["Always","Sometimes","Rarely","Never"]],
+  ["Which is your main savings goal?",["Emergency fund","Education","Business","Large purchase"]],
+  ["How do you check whether a financial service is trustworthy?",["Regulator information","Independent reviews","Recommendations","I am not sure"]]]},
+ {id:5,title:"Media and entertainment",topic:"Media research",reward:35,time:"10–12 min",qs:[
+  ["Which format do you consume most?",["Short videos","Long videos","Articles","Podcasts"]],
+  ["How often do you verify information online?",["Always","Often","Sometimes","Rarely"]],
+  ["What makes an online offer suspicious?",["Pressure to act","Unrealistic rewards","Upfront fees","All of these"]]]}
+];
+let balance=0,completed=[],current=null;
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.navlinks button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='wallet')renderWallet();if(id==='withdraw'){document.getElementById('withdrawBalance').textContent='$'+balance.toFixed(2);document.getElementById('feePanel').classList.add('hidden');document.getElementById('revealPanel').classList.add('hidden')}window.scrollTo(0,0)}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function renderSurveys(){document.getElementById('surveyList').innerHTML=surveys.map(s=>`<div class="card surveycard"><div class="row"><span class="tag">${s.topic}</span><span class="muted small">${s.time}</span></div><h3>${s.title}</h3><div class="reward">$${s.reward}.00</div><div class="muted small">${s.qs.length} sample questions</div><button ${completed.includes(s.id)?'disabled':''} onclick="startSurvey(${s.id})">${completed.includes(s.id)?'Completed':'Start survey'}</button></div>`).join('')}
+function startSurvey(id){current=surveys.find(s=>s.id===id);document.getElementById('qMeta').textContent=current.topic+' · '+current.qs.length+' questions · illustrative reward $'+current.reward;document.getElementById('qTitle').textContent=current.title;document.getElementById('qFeedback').classList.add('hidden');document.getElementById('questions').innerHTML=current.qs.map((q,i)=>`<div class="question"><p>${i+1}. ${q[0]}</p>${q[1].map((a,j)=>`<label class="option"><input type="radio" name="q${i}" value="${a}"> ${a}</label>`).join('')}</div>`).join('');go('questionnaire')}
+function submitSurvey(){if(!current)return;for(let i=0;i<current.qs.length;i++){if(!document.querySelector('input[name="q'+i+'"]:checked')){alert('Please answer every question before submitting.');return}}completed.push(current.id);balance+=current.reward;let f=document.getElementById('qFeedback');f.textContent='Questionnaire submitted. An illustrative $'+current.reward+'.00 has been added to the sample wallet. No payment or real earnings are created.';f.classList.remove('hidden');renderSurveys();setTimeout(()=>go('wallet'),1200)}
+function renderWallet(){document.getElementById('balance').textContent='$'+balance.toFixed(2);document.getElementById('count').textContent=completed.length;document.getElementById('activity').innerHTML=completed.length?completed.map(id=>{let s=surveys.find(x=>x.id===id);return `<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span>${s.title}</span><b class="reward">+$${s.reward}.00</b></div>`}).join(''):'No sample surveys completed yet.'}
+function showFee(){document.getElementById('feePanel').classList.remove('hidden')}
+function reveal(){document.getElementById('revealPanel').classList.remove('hidden')}
+renderSurveys();renderWallet();
+
+// Installable PWA support (available in supported browsers after HTTPS deployment).
+let deferredInstallPrompt=null;
+const installBtn=document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt', event=>{
+  event.preventDefault();
+  deferredInstallPrompt=event;
+  installBtn.classList.remove('hidden');
+});
+installBtn.addEventListener('click', async ()=>{
+  if(!deferredInstallPrompt){
+    alert('If installation is available, use your browser menu and choose “Install app” or “Add to Home screen”.');
+    return;
+  }
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt=null;
+  installBtn.classList.add('hidden');
+});
+window.addEventListener('appinstalled',()=>{
+  installBtn.classList.add('hidden');
+  alert('SurveyCash has been installed on this device.');
+});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(err=>console.log('Service worker registration failed:',err)));
+}
+</script>
+</body></html>
